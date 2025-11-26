@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>ABC Tools – Utensili per professionisti</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Landing page ABC Tools: servizi per rivenditori e industrie, promozioni Freccia News e ABC Smart, ultimi articoli in evidenza e contatti." />
+
+  <style>
+    :root {
+      --abc-blue: #344893;
+      --abc-orange: #ff5e00;
+      --abc-dark: #1f2633;
+      --abc-light: #f5f6fa;
+      --abc-border: #e0e3ec;
+      --abc-radius: 16px;
+      --abc-shadow: 0 14px 30px rgba(0,0,0,0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #222;
+      background: #ffffff;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--abc-blue);
+    }
+
+    .nav-logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--abc-blue), var(--abc-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.2rem;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--abc-orange);
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--abc-orange);
+      color: #fff;
+      background: var(--abc-orange);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(255,94,0,0.25);
+    }
+
+    .nav-cta:hover {
+      filter: brightness(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        flex-wrap: wrap;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.75rem;
+      }
+    }
+
+    /* Layout generico */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.8rem 1.25rem 3rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+      padding-bottom: 2.5rem;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      color: var(--abc-dark);
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      margin-bottom: 0.75rem;
+      font-size: 0.98rem;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--abc-orange);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Hero */
+    #hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: 2.5rem;
+      margin-top: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-radius: 999px;
+      padding: 0.25rem 0.8rem 0.25rem 0.25rem;
+      background: #fef5ee;
+      border: 1px solid rgba(255,94,0,0.18);
+      font-size: 0.78rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-badge-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--abc-orange), #ff9a33);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3vw, 2.5rem);
+      line-height: 1.1;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      max-width: 34rem;
+      color: #444;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-bullets {
+      list-style: none;
+      margin-bottom: 1.8rem;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.92rem;
+    }
+
+    .hero-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    .hero-bullets span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.18rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 2px solid var(--abc-orange);
+      font-size: 0.65rem;
+      color: var(--abc-orange);
+      flex-shrink: 0;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 0.6rem 1.3rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--abc-orange), #ff8c3b);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(255,94,0,0.35);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--abc-blue);
+      border-color: rgba(52,72,147,0.35);
+    }
+
+    .btn-secondary:hover {
+      background: #f5f6ff;
+    }
+
+    .hero-right {
+      border-radius: 26px;
+      padding: 1.1rem;
+      background: radial-gradient(circle at top left, #f7f3ff, #eef1ff 38%, #ffffff 75%);
+      box-shadow: var(--abc-shadow);
+      border: 1px solid rgba(13, 24, 56, 0.06);
+    }
+
+    .hero-right-inner {
+      border-radius: 22px;
+      padding: 1.1rem;
+      background: #0d1838;
+      color: #fdfdff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-pill {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 15% 20%, rgba(255,94,0,0.45), transparent 55%),
+                  radial-gradient(circle at 80% 70%, rgba(52,72,147,0.6), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-right-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-right-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-right-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      opacity: 0.9;
+    }
+
+    .hero-right-badge {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(8,12,26,0.7);
+      border: 1px solid rgba(255,255,255,0.16);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .hero-right-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 0.8rem;
+      align-items: stretch;
+    }
+
+    .hero-product-card {
+      background: rgba(10,19,50,0.88);
+      border-radius: 18px;
+      padding: 0.7rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-product-code {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #a8b3ff;
+    }
+
+    .hero-product-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .hero-product-meta {
+      font-size: 0.76rem;
+      opacity: 0.9;
+    }
+
+    .hero-product-price {
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ffcf99;
+    }
+
+    .hero-mini {
+      font-size: 0.76rem;
+      opacity: 0.85;
+      margin-top: 0.4rem;
+    }
+
+    .hero-taglist {
+      margin-top: 0.45rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    .hero-tag {
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      background: rgba(4,10,35,0.7);
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .hero-right-footer {
+      margin-top: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+
+    .hero-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #4ade80;
+      margin-right: 0.3rem;
+      box-shadow: 0 0 0 6px rgba(74,222,128,0.18);
+    }
+
+    @media (max-width: 880px) {
+      #hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Servizi */
+    #servizi {
+      scroll-margin-top: 90px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      border-radius: var(--abc-radius);
+      border: 1px solid var(--abc-border);
+      background: #fff;
+      padding: 1.1rem 1.2rem;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #4a4f5c;
+    }
+
+    .card ul {
+      margin-top: 0.55rem;
+      padding-left: 1rem;
+      font-size: 0.88rem;
+      color: #4a4f5c;
+    }
+
+    .card ul li {
+      margin-bottom: 0.25rem;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--abc-blue);
+      margin-bottom: 0.3rem;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--abc-orange);
+    }
+
+    @media (max-width: 960px) {
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cards {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Promozioni */
+    #promozioni {
+      scroll-margin-top: 90px;
+    }
+
+    .promo-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    .promo-banner {
+      border-radius: var(--abc-radius);
+      padding: 1rem 1.1rem;
+      background: linear-gradient(145deg, #101936, #29325b);
+      color: #f9fbff;
+      display: grid;
+      grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+      gap: 1rem;
+      box-shadow: var(--abc-shadow);
+    }
+
+    .promo-badge {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ffcf99;
+      margin-bottom: 0.45rem;
+    }
+
+    .promo-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .promo-text {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      margin-bottom: 0.6rem;
+    }
+
+    .promo-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    .promo-logo-pill {
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(6,10,30,0.7);
+    }
+
+    .promo-side {
+      font-size: 0.85rem;
+      color: #e6ebff;
+    }
+
+    .promo-side strong {
+      color: #ffffff;
+    }
+
+    .promo-mini-list {
+      margin-top: 0.4rem;
+      list-style: none;
+    }
+
+    .promo-mini-list li {
+      display: flex;
+      gap: 0.3rem;
+      margin-bottom: 0.2rem;
+      opacity: 0.95;
+    }
+
+    .promo-mini-list span {
+      font-size: 0.82rem;
+    }
+
+    .promo-products-grid {
+      margin-top: 1.4rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 0.8rem;
+    }
+
+    .promo-product {
+      border-radius: 14px;
+      border: 1px solid var(--abc-border);
+      background: #fff;
+      padding: 0.8rem;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .promo-product-code {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--abc-blue);
+    }
+
+    .promo-product-name {
+      font-weight: 600;
+    }
+
+    .promo-product-price {
+      margin-top: 0.3rem;
+      font-weight: 600;
+      color: var(--abc-orange);
+    }
+
+    .promo-product-label {
+      margin-top: 0.3rem;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    @media (max-width: 960px) {
+      .promo-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .promo-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .promo-banner {
+        grid-template-columns: minmax(0,1fr);
+      }
+      .promo-products-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Contatti */
+    #contatti {
+      scroll-margin-top: 90px;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 1.8rem;
+    }
+
+    .contact-box {
+      border-radius: var(--abc-radius);
+      border: 1px solid var(--abc-border);
+      background: var(--abc-light);
+      padding: 1.3rem 1.4rem;
+    }
+
+    .contact-box h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .contact-row {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: #3b4250;
+    }
+
+    .contact-row span {
+      font-weight: 600;
+      color: var(--abc-blue);
+    }
+
+    form {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 0.25rem;
+      font-size: 0.86rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: #374151;
+    }
+
+    input, select, textarea {
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--abc-blue);
+      box-shadow: 0 0 0 3px rgba(52,72,147,0.16);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-helper {
+      font-size: 0.74rem;
+      color: #6b7280;
+    }
+
+    .form-submit {
+      margin-top: 0.5rem;
+    }
+
+    .legal-note {
+      margin-top: 0.6rem;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    @media (max-width: 880px) {
+      .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Footer mini */
+    footer {
+      border-top: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .footer-links a {
+      color: #4b5563;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .footer-social a {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--abc-orange);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <div class="nav-logo">
+        <div class="nav-logo-mark">ABC</div>
+        <div>
+          <div style="font-size:0.78rem; text-transform:uppercase;">Utensili per professionisti</div>
+          <div style="font-size:0.72rem; opacity:0.7;">Dal 1913</div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#servizi">Servizi</a>
+        <a href="#promozioni">Promozioni</a>
+        <a href="#contatti">Contatti</a>
+        <a href="#promozioni" class="nav-cta">Vedi gli ultimi articoli</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero">
+      <div>
+        <div class="hero-badge">
+          <div class="hero-badge-dot">★</div>
+          <span>Ultime promozioni Freccia News &amp; ABC Smart</span>
+        </div>
+
+        <h1 class="hero-title">
+          La gamma ABC Tools per chi lavora ogni giorno con gli utensili in mano.
+        </h1>
+
+        <p class="hero-subtitle">
+          Una selezione di articoli in promozione e prodotti in evidenza per rivenditori e industrie:
+          punte, maschi, frese, sistemi di misura e soluzioni per l’officina professionale.
+        </p>
+
+        <ul class="hero-bullets">
+          <li><span>1</span>Oltre 30.000 referenze tra utensili manuali, da taglio, elettrici e sistemi di stoccaggio.</li>
+          <li><span>2</span>Prodotti selezionati dai migliori brand internazionali e dai marchi ABC, ABC Smart e ABC Storage.</li>
+          <li><span>3</span>Supporto dedicato per rivenditori, punti vendita partner e clienti industriali in tutta Italia.</li>
+        </ul>
+
+        <div class="hero-ctas">
+          <a href="#promozioni" class="btn-primary">
+            Scopri gli ultimi articoli
+            <span>→</span>
+          </a>
+          <a href="#servizi" class="btn-secondary">
+            Servizi per rivenditori &amp; imprese
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-right" aria-label="Anteprima ultimi prodotti in evidenza">
+        <div class="hero-right-inner">
+          <div class="hero-pill"></div>
+          <div class="hero-right-content">
+            <div class="hero-right-header">
+              <div>
+                <div class="hero-right-label">Prodotti in evidenza</div>
+                <div style="font-size:0.85rem; font-weight:600;">Foratura &amp; filettatura professionale</div>
+              </div>
+              <div class="hero-right-badge">
+                <span style="width:8px; height:8px; border-radius:999px; background:#22c55e;"></span>
+                Promo attive
+              </div>
+            </div>
+
+            <div class="hero-right-grid">
+              <div class="hero-product-card">
+                <div class="hero-product-code">F 7505</div>
+                <div class="hero-product-name">Punte elicoidali con codolo triplanare</div>
+                <div class="hero-product-meta">Massima presa in mandrino, fori precisi su acciaio e leghe.</div>
+                <div class="hero-product-price">Da 2,29 € + IVA</div>
+              </div>
+
+              <div class="hero-product-card">
+                <div class="hero-product-code">F 7507</div>
+                <div class="hero-product-name">Punte elicoidali con imbocco a gradini</div>
+                <div class="hero-product-meta">Ingresso progressivo, riduzione delle vibrazioni, finitura del foro ottimizzata.</div>
+                <div class="hero-product-price">Da 3,40 € + IVA</div>
+              </div>
+            </div>
+
+            <p class="hero-mini">
+              Completano la selezione le punte per punti di saldatura <strong>F 7549/2</strong> e i maschi a macchina <strong>F 7843/5</strong>,
+              ideali per linee produttive e officine di manutenzione.
+            </p>
+
+            <div class="hero-taglist">
+              <div class="hero-tag">Freccia News 2025</div>
+              <div class="hero-tag">ABC Smart</div>
+              <div class="hero-tag">Utensili da taglio</div>
+            </div>
+
+            <div class="hero-right-footer">
+              <div>
+                <span class="hero-status-dot"></span>
+                <span>Pezzi in promozione disponibili fino a esaurimento scorte.</span>
+              </div>
+              <div>Registrati per visualizzare i prezzi a te riservati.</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SERVIZI -->
+    <section id="servizi">
+      <div class="section-kicker">Servizi ABC Tools</div>
+      <h2>Supporto dedicato per rivenditori, punti vendita partner e industrie.</h2>
+      <p>
+        Oltre alla gamma di prodotti, ABC Tools mette a disposizione servizi pensati per facilitare il lavoro
+        quotidiano di chi vende e utilizza utensili professionali: prodotti personalizzati, verifica e controllo,
+        attenzione alla qualità e all’ambiente.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-tag">
+            <span class="dot"></span>Prodotti personalizzati
+          </div>
+          <h3>Soluzioni su misura con il tuo brand</h3>
+          <p>
+            Configurazioni utensili, assortimenti completi, banchi da lavoro e contenitori personalizzati per
+            punti vendita, officine e reparti produttivi.
+          </p>
+          <ul>
+            <li>Assortimenti di utensili in valigetta o zaino tecnico.</li>
+            <li>Carrelli e banchi da lavoro equipaggiati e brandizzati.</li>
+            <li>Supporto alla scelta in base al settore e al profilo del cliente finale.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">
+            <span class="dot"></span>Verifica &amp; controllo
+          </div>
+          <h3>Affidabilità misurata, utensile dopo utensile</h3>
+          <p>
+            Strumenti di misura e soluzioni di controllo dedicate a chi deve garantire precisione, sicurezza e
+            ripetibilità: dal calibro al durometro, dai livelli alle apparecchiature laser.
+          </p>
+          <ul>
+            <li>Consulenza sulla scelta dello strumento di misura adatto.</li>
+            <li>Soluzioni per controllo dimensionale e verifiche in produzione.</li>
+            <li>Supporto tecnico per rivenditori e uffici acquisti.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">
+            <span class="dot"></span>Qualità &amp; ambiente
+          </div>
+          <h3>Politica della qualità e attenzione all’ambiente</h3>
+          <p>
+            ABC Tools opera secondo una politica della qualità strutturata e un approccio responsabile verso
+            l’ambiente, con selezione dei fornitori e gestione attenta delle risorse.
+          </p>
+          <ul>
+            <li>Controlli sull’affidabilità dei prodotti e dei brand distribuiti.</li>
+            <li>Documentazione tecnica e schede di sicurezza sempre disponibili.</li>
+            <li>Impegno continuo nel miglioramento dei processi aziendali.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROMOZIONI / ULTIMI ARTICOLI -->
+    <section id="promozioni">
+      <div class="section-kicker">Promozioni &amp; ultimi articoli</div>
+      <h2>Freccia News, ABC Smart e prodotti in evidenza.</h2>
+      <p>
+        Le promozioni ABC Tools permettono a rivenditori e clienti industriali di accedere a una selezione
+        mirata di utensili professionali con condizioni commerciali dedicate: dall’utensile da taglio alla
+        misurazione, dagli assortimenti per officina ai sistemi di stoccaggio.:contentReference[oaicite:1]{index=1}
+      </p>
+
+      <div class="promo-layout">
+        <div>
+          <div class="promo-banner">
+            <div>
+              <div class="promo-badge">Freccia News 2025</div>
+              <div class="promo-title">Forte e affidabile: la nuova promo ABC Tools.</div>
+              <p class="promo-text">
+                Una selezione di utensili per foratura, filettatura, taglio e lavorazioni meccaniche,
+                pensata per chi deve lavorare ogni giorno con velocità, precisione e affidabilità.
+              </p>
+              <div class="promo-logos">
+                <div class="promo-logo-pill">Freccia News – Prodotti in promozione</div>
+                <div class="promo-logo-pill">ABC Smart – Soluzioni intelligenti</div>
+              </div>
+            </div>
+            <div class="promo-side">
+              <strong>Ideale per:</strong>
+              <ul class="promo-mini-list">
+                <li><span>• Rivenditori che vogliono aggiornare l’offerta in negozio.</span></li>
+                <li><span>• Officine meccaniche e manutenzione industriale.</span></li>
+                <li><span>• Clienti che cercano un ottimo rapporto qualità/prezzo.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="promo-products-grid" aria-label="Ultimi articoli in evidenza">
+            <article class="promo-product">
+              <div class="promo-product-code">F 7505</div>
+              <div class="promo-product-name">Punte elicoidali con codolo triplanare</div>
+              <div>Maggiore presa, minori slittamenti, fori puliti e precisi.</div>
+              <div class="promo-product-price">Da 2,29 € + IVA</div>
+              <div class="promo-product-label">Gamma foratura – acciaio e leghe.</div>
+            </article>
+
+            <article class="promo-product">
+              <div class="promo-product-code">F 7507</div>
+              <div class="promo-product-name">Punte elicoidali con imbocco a gradini</div>
+              <div>Ingresso progressivo, ideale per ridurre bave e vibrazioni.</div>
+              <div class="promo-product-price">Da 3,40 € + IVA</div>
+              <div class="promo-product-label">Fori di qualità su diversi materiali.</div>
+            </article>
+
+            <article class="promo-product">
+              <div class="promo-product-code">F 7549/2</div>
+              <div class="promo-product-name">Punte per punti di saldatura</div>
+              <div>Per rimozione rapida e controllata dei punti di saldatura.</div>
+              <div class="promo-product-price">Da 22,87 € + IVA</div>
+              <div class="promo-product-label">Carrozzeria e manutenzione industriale.</div>
+            </article>
+
+            <article class="promo-product">
+              <div class="promo-product-code">F 7843/5</div>
+              <div class="promo-product-name">Maschi a macchina</div>
+              <div>Filettature affidabili e ripetibili in produzione e manutenzione.</div>
+              <div class="promo-product-price">Da 37,18 € + IVA</div>
+              <div class="promo-product-label">Filettatura professionale.</div>
+            </article>
+          </div>
+        </div>
+
+        <aside>
+          <h3 style="font-size:1rem; margin-bottom:0.5rem;">Come sfruttare al meglio le promo ABC Tools</h3>
+          <p style="font-size:0.9rem; color:#4b5563;">
+            Utilizza gli articoli in promozione per costruire esposizioni dedicate, offerte a volantino o
+            pacchetti di vendita integrati (punte + maschi + accessori), in linea con il tuo target di
+            clientela e con la stagionalità del tuo business.
+          </p>
+          <ul style="font-size:0.88rem; color:#4b5563; margin-top:0.6rem; padding-left:1rem;">
+            <li>Inserisci i prodotti in evidenza in test board, fiere o demo in officina.</li>
+            <li>Collega le promozioni ABC Smart a campagne digitali o newsletter.</li>
+            <li>Combina la promo con assortimenti ABC Storage per organizzare meglio l’officina.</li>
+          </ul>
+
+          <p style="font-size:0.86rem; color:#4b5563; margin-top:0.9rem;">
+            Per conoscere tutte le condizioni aggiornate delle promozioni e visualizzare i prezzi dedicati,
+            accedi all’e-commerce ABC Tools con le tue credenziali o contatta il tuo referente commerciale.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTATTI -->
+    <section id="contatti">
+      <div class="section-kicker">Contatti</div>
+      <h2>Siamo sempre a tua disposizione.</h2>
+      <p>
+        Il personale specializzato ABC Tools è a disposizione per domande su prodotti, promozioni, servizi
+        e per supporto tecnico o commerciale. Puoi contattarci telefonicamente, via mail o tramite il
+        modulo sottostante.:contentReference[oaicite:2]{index=2}
+      </p>
+
+      <div class="contact-layout">
+        <div class="contact-box">
+          <h3>ABC Tools S.p.A. – Sede commerciale e operativa</h3>
+          <div class="contact-row">
+            <span>Indirizzo</span><br />
+            V.le Europa, 68/70 – 20093 Cologno Monzese (MI) – Italia
+          </div>
+          <div class="contact-row">
+            <span>Telefono</span><br />
+            +39 02 251111.1
+          </div>
+          <div class="contact-row">
+            <span>Email</span><br />
+            <a href="mailto:[email protected]">[email protected]</a>
+          </div>
+          <div class="contact-row">
+            <span>Canali</span><br />
+            Rete commerciale, punti vendita partner, assistenza clienti e supporto tecnico.
+          </div>
+          <div class="contact-row">
+            <span>Social</span><br />
+            ABC Tools è presente su Facebook, Instagram, LinkedIn e YouTube.
+          </div>
+        </div>
+
+        <div class="contact-box" aria-label="Modulo di contatto">
+          <h3>Richiedi informazioni su prodotti e promozioni</h3>
+          <form>
+            <div class="field-group">
+              <label for="nome">Nome e cognome</label>
+              <input type="text" id="nome" name="nome" placeholder="Nome e cognome" required />
+            </div>
+
+            <div class="field-group">
+              <label for="azienda">Azienda / Punto vendita</label>
+              <input type="text" id="azienda" name="azienda" placeholder="Ragione sociale" />
+            </div>
+
+            <div class="field-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="esempio@azienda.it" required />
+            </div>
+
+            <div class="field-group">
+              <label for="telefono">Telefono</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="+39 ..." />
+            </div>
+
+            <div class="field-group">
+              <label for="tipocliente">Sono un</label>
+              <select id="tipocliente" name="tipocliente">
+                <option value="">Seleziona una voce</option>
+                <option value="rivenditore">Rivenditore / Punto vendita partner</option>
+                <option value="industria">Azienda industriale / Officina</option>
+                <option value="altro">Altro</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="messaggio">Messaggio</label>
+              <textarea id="messaggio" name="messaggio" placeholder="Richiedi informazioni sugli ultimi articoli, promozioni o servizi ABC Tools."></textarea>
+              <div class="form-helper">
+                Indica se ti interessa una promo specifica (es. Freccia News, ABC Smart) o una famiglia di prodotti.
+              </div>
+            </div>
+
+            <div class="form-submit">
+              <button type="submit" class="btn-primary">
+                Invia richiesta
+              </button>
+            </div>
+
+            <div class="legal-note">
+              Questo modulo è un esempio front-end. Integra l’invio con il tuo sistema (form backend, CRM o piattaforma e-mail)
+              e aggiungi l’informativa privacy conforme alla normativa vigente.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        © 2025 ABC Tools S.p.A. – Utensili per professionisti dal 1913.
+      </div>
+      <div class="footer-links">
+        <a href="#servizi">Servizi</a>
+        <a href="#promozioni">Promozioni</a>
+        <a href="#contatti">Contatti</a>
+      </div>
+      <div class="footer-social" aria-label="Social ABC Tools">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">in</a>
+        <a href="#" title="LinkedIn">li</a>
+        <a href="#" title="YouTube">▶</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
