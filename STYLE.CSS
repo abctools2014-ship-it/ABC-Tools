@@ -1,0 +1,203 @@
+/* =======================
+   PALETTE ABC TOOLS
+   ======================= */
+
+:root {
+  --abc-blue: #344893;      /* Blu istituzionale ABC Tools (Reflex Blue approx) */
+  --abc-blue-dark: #202a63; /* Variante più scura per header / hover */
+  --abc-blue-soft: #e7eaf7; /* Sfondo chiaro a tema blu */
+
+  --abc-orange: #ff5e00;    /* Arancio istituzionale (Pantone 1505 approx) */
+  --abc-orange-soft: #fff4eb;
+
+  --abc-text-main: #1f2933;
+  --abc-text-muted: #6b7280;
+  --abc-border-soft: #e2e5f0;
+  --abc-bg-page: #ffffff;
+  --abc-bg-section: #f5f6fa;
+}
+
+/* =======================
+   BODY & STRUTTURA BASE
+   ======================= */
+
+body {
+  background: var(--abc-bg-page);
+  color: var(--abc-text-main);
+}
+
+/* Sezioni con alternanza chiaro / chiaro-blu */
+.section-light {
+  background: #ffffff;
+}
+
+.section-soft-blue {
+  background: var(--abc-blue-soft);
+}
+
+/* =======================
+   HEADER / NAV
+   ======================= */
+
+header {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(52, 72, 147, 0.16);
+}
+
+.nav-logo-mark {
+  background: linear-gradient(135deg, var(--abc-blue), var(--abc-blue-dark));
+}
+
+.nav-links a {
+  color: var(--abc-blue-dark);
+}
+
+.nav-links a::after {
+  background: var(--abc-orange);
+}
+
+.nav-cta {
+  background: var(--abc-orange);
+  border-color: var(--abc-orange);
+  color: #fff;
+}
+
+.nav-cta:hover {
+  filter: brightness(1.06);
+}
+
+/* =======================
+   BOTTONI BRAND
+   ======================= */
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--abc-orange), #ff8a33);
+  border-color: var(--abc-orange);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--abc-blue);
+  border-color: rgba(52, 72, 147, 0.45);
+}
+
+.btn-secondary:hover {
+  background: var(--abc-blue-soft);
+}
+
+/* Variante “ghost” se ti serve in futuro */
+.btn-ghost-blue {
+  background: transparent;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 72, 147, 0.4);
+  color: var(--abc-blue);
+  padding: 0.45rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* =======================
+   BADGE, TAG, LABEL
+   ======================= */
+
+.section-kicker,
+.card-tag,
+.promo-badge {
+  color: var(--abc-orange);
+}
+
+.hero-badge {
+  background: var(--abc-orange-soft);
+  border-color: rgba(255, 94, 0, 0.3);
+}
+
+.hero-badge-dot {
+  background: linear-gradient(135deg, var(--abc-orange), #ff8a33);
+}
+
+.hero-tag {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Puntino/arancione riuso generico */
+.dot {
+  background: var(--abc-orange);
+}
+
+/* =======================
+   HERO E BLOCCHI SCURI
+   ======================= */
+
+.hero-right-inner {
+  background: radial-gradient(circle at top left, #101633, #151c43);
+}
+
+.hero-pill {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 94, 0, 0.5), transparent 55%),
+    radial-gradient(circle at 80% 70%, rgba(52, 72, 147, 0.8), transparent 60%);
+}
+
+/* =======================
+   CARD & BLOCCHI CONTENUTO
+   ======================= */
+
+.card,
+.promo-product,
+.contact-box {
+  border-color: var(--abc-border-soft);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.card h3,
+.promo-product-name,
+.contact-box h3 {
+  color: var(--abc-blue-dark);
+}
+
+.card p,
+.promo-product-label,
+.contact-row {
+  color: var(--abc-text-muted);
+}
+
+/* =======================
+   FORM CONTATTI
+   ======================= */
+
+input,
+select,
+textarea {
+  border-color: #d2d7ea;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--abc-blue);
+  box-shadow: 0 0 0 3px rgba(52, 72, 147, 0.2);
+}
+
+/* =======================
+   FOOTER & SOCIAL
+   ======================= */
+
+footer {
+  background: #f3f4f8;
+  border-top: 1px solid var(--abc-border-soft);
+  color: var(--abc-text-muted);
+}
+
+.footer-links a {
+  color: var(--abc-blue-dark);
+}
+
+.footer-social a {
+  background: var(--abc-orange);
+  color: #fff;
+}
